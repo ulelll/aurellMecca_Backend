@@ -1,0 +1,305 @@
+{
+  "info": {
+    "_postman_id": "b1e7e2c0-1234-4cde-9a1a-abcdef123456",
+    "name": "tes-amazink API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Postman collection for tes-amazink project. Base URL: http://tes-amazink.test/api"
+  },
+  "item": [
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"password\"\n}"
+        },
+        "url": {
+          "raw": "http://tes-amazink.test/api/login",
+          "protocol": "http",
+          "host": ["tes-amazink", "test"],
+          "path": ["api", "login"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Users CRUD",
+      "item": [
+        {
+          "name": "List Users",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "http://tes-amazink.test/api/users",
+              "protocol": "http",
+              "host": ["tes-amazink", "test"],
+              "path": ["api", "users"]
+            }
+          }
+        },
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"User Baru\",\n  \"username\": \"userbaru\",\n  \"email\": \"userbaru@example.com\",\n  \"password\": \"password\",\n  \"status\": \"active\"\n}"
+            },
+            "url": {
+              "raw": "http://tes-amazink.test/api/users",
+              "protocol": "http",
+              "host": ["tes-amazink", "test"],
+              "path": ["api", "users"]
+            }
+          }
+        },
+        {
+          "name": "Show User",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "http://tes-amazink.test/api/users/1",
+              "protocol": "http",
+              "host": ["tes-amazink", "test"],
+              "path": ["api", "users", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"User Update\",\n  \"username\": \"userupdate\",\n  \"email\": \"userupdate@example.com\",\n  \"password\": \"password\",\n  \"status\": \"active\"\n}"
+            },
+            "url": {
+              "raw": "http://tes-amazink.test/api/users/1",
+              "protocol": "http",
+              "host": ["tes-amazink", "test"],
+              "path": ["api", "users", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "http://tes-amazink.test/api/users/1",
+              "protocol": "http",
+              "host": ["tes-amazink", "test"],
+              "path": ["api", "users", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products CRUD",
+      "item": [
+        {
+          "name": "List Products",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "http://tes-amazink.test/api/products",
+              "protocol": "http",
+              "host": ["tes-amazink", "test"],
+              "path": ["api", "products"]
+            }
+          }
+        },
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"SKU001\",\n  \"name\": \"Produk Baru\",\n  \"hpp\": 10000,\n  \"stock\": 50,\n  \"status\": \"active\"\n}"
+            },
+            "url": {
+              "raw": "http://tes-amazink.test/api/products",
+              "protocol": "http",
+              "host": ["tes-amazink", "test"],
+              "path": ["api", "products"]
+            }
+          }
+        },
+        {
+          "name": "Show Product",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "http://tes-amazink.test/api/products/1",
+              "protocol": "http",
+              "host": ["tes-amazink", "test"],
+              "path": ["api", "products", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sku\": \"SKU001\",\n  \"name\": \"Produk Update\",\n  \"hpp\": 12000,\n  \"stock\": 40,\n  \"status\": \"active\"\n}"
+            },
+            "url": {
+              "raw": "http://tes-amazink.test/api/products/1",
+              "protocol": "http",
+              "host": ["tes-amazink", "test"],
+              "path": ["api", "products", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "http://tes-amazink.test/api/products/1",
+              "protocol": "http",
+              "host": ["tes-amazink", "test"],
+              "path": ["api", "products", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Transactions CRUD",
+      "item": [
+        {
+          "name": "List Transactions",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "http://tes-amazink.test/api/transactions",
+              "protocol": "http",
+              "host": ["tes-amazink", "test"],
+              "path": ["api", "transactions"]
+            }
+          }
+        },
+        {
+          "name": "Create Transaction",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"product_id\": 1,\n      \"qty\": 2\n    }\n  ],\n  \"discount_type\": \"percent\",\n  \"discount_value\": 10,\n  \"tax_value\": 5,\n  \"status\": \"completed\"\n}"
+            },
+            "url": {
+              "raw": "http://tes-amazink.test/api/transactions",
+              "protocol": "http",
+              "host": ["tes-amazink", "test"],
+              "path": ["api", "transactions"]
+            }
+          }
+        },
+        {
+          "name": "Show Transaction",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "http://tes-amazink.test/api/transactions/1",
+              "protocol": "http",
+              "host": ["tes-amazink", "test"],
+              "path": ["api", "transactions", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Transaction",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "http://tes-amazink.test/api/transactions/1",
+              "protocol": "http",
+              "host": ["tes-amazink", "test"],
+              "path": ["api", "transactions", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sales Report",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "http://tes-amazink.test/api/sales-report?start_date=2025-09-01&end_date=2025-09-06",
+          "protocol": "http",
+          "host": ["tes-amazink", "test"],
+          "path": ["api", "sales-report"],
+          "query": [
+            { "key": "start_date", "value": "2025-09-01" },
+            { "key": "end_date", "value": "2025-09-06" }
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}
